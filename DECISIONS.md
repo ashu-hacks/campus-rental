@@ -1,0 +1,3 @@
+Flexible Contact Choice (Option 2): Profile banate waqt student khud chunega ki woh kis par baat karna chahta hai—WhatsApp, Telegram (@username), ya MS Teams / College Email. Phone number compulsory nahi rahega.
+
+Approval Lock (Option 1): Listing page par kisi ka contact publicly nahi dikhega. Jab koi student item par "Request" bhejega aur owner uska verified naam aur roll number dekh kar "Approve" dabayega, sirf tabhi owner ka chosen contact button (WhatsApp / Telegram / Teams) unlock hoga.
