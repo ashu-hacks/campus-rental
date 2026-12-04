@@ -9,6 +9,6 @@ export default defineConfig({ // exporting so ki drazzle kit configuration ko im
   schema: './src/db/schema.ts',// Tables ka blueprint (schema) file
   dialect: 'postgresql',// Batata hai ki database PostgreSQL hai (MySQL ya SQLite nahi)
   dbCredentials: {  // Cloud database se judne ke liye connection/login details
-    url: process.env.DATABASE_URL!, // !- shows it shoul not be missin'
+    url: process.env.DATABASE_URL!, // !- shows it should not be missin'
   },
 });

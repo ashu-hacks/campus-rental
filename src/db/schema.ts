@@ -58,6 +58,9 @@ export const users = pgTable('users', {
   // College Roll No. / ID; unique() se duplicate IDs block rahengi
   studentId: text('student_id').notNull().unique(),
 
+  // Encrypted/Hashed password (kabhi plain password store nahi karenge)
+  passwordHash: text('password_hash').notNull(),
+
   // User ki pasand ka contact platform (WHATSAPP / TELEGRAM / TEAMS)
   contactMethod: contactMethodEnum('contact_method').notNull(),
 
