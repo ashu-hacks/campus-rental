@@ -31,8 +31,8 @@ export default function SignupPage() {
         <div className="mb-6">
           <h1 className="text-2xl font-bold tracking-tight">KLX Campus Signup</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Sirf KL University students ke liye verified account
-          </p>
+           Verified accounts exclusively for KL University students
+            </p>
         </div>
 
         {/* Agar server se koi validation/DB error aaya toh yahan red box mein dikhega */}
@@ -81,7 +81,7 @@ export default function SignupPage() {
               name="email"
               type="email"
               required
-              placeholder="registrationnumber@kluniversity.in"
+              placeholder="reg.no.@kluniversity.in"
               className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
             />
           </div>
@@ -107,7 +107,7 @@ export default function SignupPage() {
               Preferred Contact Platform
             </label>
             <p className="text-xs text-slate-400 mb-2">
-              Ye handle hidden rahega—sirf jab tum kisi ki request Approve karoge tabhi unhe dikhega.
+              Your handle stays hidden—it will only be revealed after you approve a student's request.
             </p>
             <select
               name="contactMethod"
@@ -148,9 +148,9 @@ export default function SignupPage() {
         </form>
 
         <p className="text-center text-xs text-slate-400 mt-5">
-          Pehle se account hai?{' '}
+          Already have an account?{' '}
           <Link href="/login" className="text-indigo-400 hover:underline">
-            Login karo
+            Log in?
           </Link>
         </p>
       </div>

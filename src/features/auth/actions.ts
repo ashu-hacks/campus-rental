@@ -32,16 +32,16 @@ export async function signupAction(
 
   // Basic validations
   if (!name || !email || !studentId || !password || !contactMethod || !contactHandle) {
-    return { error: 'Saari fields bharna zaroori hai.' };
+    return { error: 'All fields are required.' };
   }
 
   // Campus email check (sirf KL University students allow karne ke liye)
   if (!email.endsWith('@kluniversity.in')) {
-    return { error: 'Sirf valid @kluniversity.in email hi allowed hai.' };
+    return { error: 'Only valid @kluniversity.in email addresses are allowed.'};
   }
 
   if (password.length < 6) {
-    return { error: 'Password kam se kam 6 characters ka hona chahiye.' };
+    return { error: 'Password must be at least 6 characters long.' };
   }
 
   try {
@@ -53,7 +53,7 @@ export async function signupAction(
       .limit(1);
 
     if (existingUser.length > 0) {
-      return { error: 'Is Email ya Student ID se account pehle se bana hua hai.' };
+      return { error: 'An account with this Email or Student ID already exists.' };
     }
 
     // Password ko scramble (hash) kar rahe hain (10 salt rounds = strong + fast)
@@ -76,7 +76,7 @@ export async function signupAction(
     await createSession(newUser.id);
   } catch (err) {
     console.error('Signup error:', err);
-    return { error: 'Account banane mein dikkat aayi. Dobara try karo.' };
+    return { error: 'Something went wrong while creating your account. Please try again.' };
   }
 
   // IMPORTANT: Next.js mein redirect() hamesha try/catch ke BAHAR call hota hai
