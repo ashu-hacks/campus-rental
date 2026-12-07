@@ -1,94 +1,98 @@
-'use client'; // Ye browser par chalne wala component hai (kyunki isme form state aur button clicks hain)
+'use client';
 
 import { useActionState, useState } from 'react';
 import Link from 'next/link';
 import { signupAction, type AuthState } from '@/features/auth/actions';
 
-// Initial state jab form pehli baar khulega (abhi koi error nahi hai)
 const initialState: AuthState = {};
 
-export default function SignupPage() {
-  // useActionState hamare server function (signupAction) ko form se jodta hai:
-  // - state: server se aaya error message (agar koi galti hui toh)
-  // - formAction: form submit hone par chalne wala trigger
-  // - isPending: jab tak server DB mein save kar raha hai, ye true rahega
-  const [state, formAction, isPending] = useActionState(signupAction, initialState);
+const CONTACT_OPTIONS = [
+  { id: 'WHATSAPP', label: 'WhatsApp', placeholder: 'e.g. 9876543210' },
+  { id: 'TELEGRAM', label: 'Telegram', placeholder: 'e.g. @ashutosh_klu' },
+  { id: 'TEAMS', label: 'MS Teams', placeholder: 'e.g. 2500030296@kluniversity.in' },
+] as const;
 
-  // User ne kaunsa contact platform chuna hai, uske hisaab se input box ka hint badalne ke liye
+export default function SignupPage() {
+  const [state, formAction, isPending] = useActionState(signupAction, initialState);
   const [contactMethod, setContactMethod] = useState<'WHATSAPP' | 'TELEGRAM' | 'TEAMS'>('WHATSAPP');
 
-  // Chosen platform ke mutabik placeholder text
-  const handlePlaceholder = {
-    WHATSAPP: 'e.g. 9876543210',
-    TELEGRAM: 'e.g. @ashutosh_klu',
-    TEAMS: 'e.g. 2500030296@kluniversity.in',
-  }[contactMethod];
+  const activeContact = CONTACT_OPTIONS.find((opt) => opt.id === contactMethod)!;
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-100 p-4">
-      <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
-        {/* Header */}
+    <main className="min-h-screen flex items-center justify-center bg-surface text-zinc-900 p-4">
+      <div className="w-full max-w-md bg-surface-card border border-outline rounded-2xl p-6 shadow-sm">
+        {/* KLX Campus Header */}
         <div className="mb-6">
-          <h1 className="text-2xl font-bold tracking-tight">KLX Campus Signup</h1>
-          <p className="text-sm text-slate-400 mt-1">
-           Verified accounts exclusively for KL University students
-            </p>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-zinc-900 text-white text-xs font-bold">
+              K
+            </span>
+            <span className="text-sm font-bold tracking-tight">KLX</span>
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-secondary">
+              Campus
+            </span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
+            Create Campus Account
+          </h1>
+          <p className="text-sm text-secondary mt-1">
+            Verified KL University students only
+          </p>
         </div>
 
-        {/* Agar server se koi validation/DB error aaya toh yahan red box mein dikhega */}
+        {/* Server Validation Error */}
         {state.error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-500/10 border border-red-500/40 text-red-400 text-sm">
+          <div className="mb-4 p-3 rounded-xl bg-primary-tint border border-error/30 text-error text-sm font-medium">
             {state.error}
           </div>
         )}
 
-        {/* Form submit hote hi data seedha signupAction (server) par jayega */}
         <form action={formAction} className="space-y-4">
           {/* 1. Full Name */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-800 mb-1.5">
               Full Name
             </label>
             <input
               name="name"
               type="text"
               required
-              placeholder="NAME"
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
+              placeholder="Ashutosh Malviya"
+              className="w-full rounded-xl bg-surface-muted border border-outline px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:bg-surface-card transition"
             />
           </div>
 
-          {/* 2. College Roll Number */}
+          {/* 2. University ID / Roll No. */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-800 mb-1.5">
               University ID / Roll No.
             </label>
             <input
               name="studentId"
               type="text"
               required
-              placeholder="ID number/ Registration number"
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
+              placeholder="2500030296"
+              className="w-full rounded-xl bg-surface-muted border border-outline px-3.5 py-2.5 text-sm font-mono text-zinc-900 placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:bg-surface-card transition"
             />
           </div>
 
-          {/* 3. KL University Email */}
+          {/* 3. College Email */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-800 mb-1.5">
               College Email
             </label>
             <input
               name="email"
               type="email"
               required
-              placeholder="reg.no.@kluniversity.in"
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
+              placeholder="2500030296@kluniversity.in"
+              className="w-full rounded-xl bg-surface-muted border border-outline px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:bg-surface-card transition"
             />
           </div>
 
           {/* 4. Password */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-zinc-800 mb-1.5">
               Password (min 6 characters)
             </label>
             <input
@@ -97,43 +101,51 @@ export default function SignupPage() {
               required
               minLength={6}
               placeholder="••••••••"
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
+              className="w-full rounded-xl bg-surface-muted border border-outline px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:bg-surface-card transition"
             />
           </div>
 
-          {/* 5. Flexible Contact Choice (Approval ke baad hi unlock hoga) */}
-          <div className="pt-2 border-t border-slate-800">
-            <label className="block text-sm font-medium text-slate-300 mb-1">
-              Preferred Contact Platform
+          {/* 5. Contact Platform Chips (Matching Stitch UI) */}
+          <div className="pt-3 border-t border-outline">
+            <label className="block text-xs font-semibold text-zinc-800 mb-1">
+              Contact Platform
             </label>
-            <p className="text-xs text-slate-400 mb-2">
-              Your handle stays hidden—it will only be revealed after you approve a student's request.
+            <p className="text-xs text-secondary mb-2.5">
+              Hidden until you approve a student&apos;s request.
             </p>
-            <select
-              name="contactMethod"
-              value={contactMethod}
-              onChange={(e) =>
-                setContactMethod(e.target.value as 'WHATSAPP' | 'TELEGRAM' | 'TEAMS')
-              }
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
-            >
-              <option value="WHATSAPP">WhatsApp</option>
-              <option value="TELEGRAM">Telegram (@username)</option>
-              <option value="TEAMS">MS Teams / College Email</option>
-            </select>
+            <input type="hidden" name="contactMethod" value={contactMethod} />
+            <div className="grid grid-cols-3 gap-2">
+              {CONTACT_OPTIONS.map((option) => {
+                const isSelected = contactMethod === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setContactMethod(option.id)}
+                    className={`rounded-xl py-2 px-2 text-xs font-semibold border transition cursor-pointer ${
+                      isSelected
+                        ? 'bg-zinc-900 text-white border-zinc-900'
+                        : 'bg-surface-muted text-secondary border-outline hover:text-zinc-900'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* 6. Contact Handle */}
           <div>
-            <label className="block text-sm font-medium text-slate-300 mb-1">
-              Contact Handle / Number
+            <label className="block text-xs font-semibold text-zinc-800 mb-1.5">
+              {activeContact.label} Handle / Number
             </label>
             <input
               name="contactHandle"
               type="text"
               required
-              placeholder={handlePlaceholder}
-              className="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-indigo-500"
+              placeholder={activeContact.placeholder}
+              className="w-full rounded-xl bg-surface-muted border border-outline px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-secondary/60 focus:outline-none focus:border-primary focus:bg-surface-card transition"
             />
           </div>
 
@@ -141,16 +153,16 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={isPending}
-            className="w-full rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 py-2.5 text-sm font-semibold transition cursor-pointer"
+            className="w-full rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-50 py-3 text-sm font-semibold text-white transition cursor-pointer mt-2"
           >
             {isPending ? 'Creating Account...' : 'Create Campus Account'}
           </button>
         </form>
 
-        <p className="text-center text-xs text-slate-400 mt-5">
+        <p className="text-center text-xs text-secondary mt-5">
           Already have an account?{' '}
-          <Link href="/login" className="text-indigo-400 hover:underline">
-            Log in?
+          <Link href="/login" className="text-primary font-semibold hover:underline">
+            Sign in
           </Link>
         </p>
       </div>
