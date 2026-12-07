@@ -1,26 +1,21 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* KLX Campus Editorial Design System Tokens */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts (layout.tsx ke variables se linked) */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Brand & Status Colors */
+  --color-primary: #B91C1C;       /* KL Crimson Red — main buttons & active tabs */
+  --color-primary-tint: #FFEDEA;  /* Soft Red tint — active bottom nav pill */
+  --color-secondary: #5C5B57;     /* Warm Slate — secondary labels & icons */
+  --color-verified: #047857;      /* Emerald Green — verified student & "Available now" */
+  --color-error: #BA1A1A;         /* Validation errors & reject actions */
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Surfaces & Borders */
+  --color-surface: #FAF9F6;       /* Warm Off-White — main page background */
+  --color-surface-card: #FFFFFF;  /* Pure White — item cards & forms */
+  --color-surface-muted: #F4F0EB; /* Warm Cream — search bar & input backgrounds */
+  --color-outline: #E6E4DD;       /* Soft Stone — card borders & dividers */
 }
